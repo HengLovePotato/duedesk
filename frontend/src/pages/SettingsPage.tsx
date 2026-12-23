@@ -47,6 +47,9 @@ function PolicyRow({ policy, editable }: { policy: SlaPolicy; editable: boolean 
               value={draft.firstResponseMinutes}
               onChange={(e) => setDraft({ ...draft, firstResponseMinutes: Number(e.target.value) })}
             />
+            <span className="ml-2 text-xs text-ink-500">
+              = {formatTarget(draft.firstResponseMinutes || 0)}
+            </span>
           </td>
           <td className="py-2 pr-3">
             <label className="sr-only" htmlFor={`res-${policy.priority}`}>
@@ -60,6 +63,9 @@ function PolicyRow({ policy, editable }: { policy: SlaPolicy; editable: boolean 
               value={draft.resolutionMinutes}
               onChange={(e) => setDraft({ ...draft, resolutionMinutes: Number(e.target.value) })}
             />
+            <span className="ml-2 text-xs text-ink-500">
+              = {formatTarget(draft.resolutionMinutes || 0)}
+            </span>
           </td>
           <td className="py-3 pr-3">
             <label className="inline-flex items-center gap-2 text-sm">

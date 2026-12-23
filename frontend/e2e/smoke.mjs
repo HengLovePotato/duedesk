@@ -12,7 +12,8 @@ const BASE_URL = process.env.BASE_URL ?? "http://localhost:4173";
 const CHROME_PATH = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 const SHOTS = process.env.SCREENSHOT_DIR;
 const PASSWORD = "duedesk-demo";
-const stamp = Date.now().toString(36);
+// Makes texts unique across reruns; omitted for screenshots, which are taken on a fresh seed.
+const tag = SHOTS ? "" : ` [${Date.now().toString(36)}]`;
 
 const problems = [];
 let step = "";
@@ -110,11 +111,9 @@ async function run() {
 
     step = "internal note";
     await page.getByRole("radio", { name: "Internal note" }).click();
-    await page
-      .getByLabel("Internal note")
-      .fill(`Router firmware is two versions behind (${stamp}).`);
+    await page.getByLabel("Internal note").fill(`Router firmware is two versions behind.${tag}`);
     await page.getByRole("button", { name: "Add note" }).click();
-    await page.getByText(`Router firmware is two versions behind (${stamp}).`).waitFor();
+    await page.getByText(`Router firmware is two versions behind.${tag}`).waitFor();
     log("agent adds an internal note");
 
     step = "open the new barista ticket";
@@ -127,7 +126,7 @@ async function run() {
     step = "reply and wait on customer";
     await page
       .getByLabel("Reply", { exact: true })
-      .fill(`Hi Mei, what's Hana's email address? (${stamp})`);
+      .fill(`Hi Mei, what's Hana's email address?${tag}`);
     await page.getByLabel("and set status").selectOption("PENDING");
     await page.getByRole("button", { name: "Send reply" }).click();
     await page.getByText("Waiting on customer").first().waitFor();
@@ -154,22 +153,20 @@ async function run() {
       .click();
     if (await page.getByText(/Router firmware/).count())
       throw new Error("requester can see an internal note");
-    await page
-      .getByLabel("Reply", { exact: true })
-      .fill(`It's hana@lantern.test - thanks! (${stamp})`);
+    await page.getByLabel("Reply", { exact: true }).fill(`It's hana@lantern.test - thanks!${tag}`);
     await page.getByRole("button", { name: "Send reply" }).click();
-    await page.getByText(`It's hana@lantern.test - thanks! (${stamp})`).waitFor();
+    await page.getByText(`It's hana@lantern.test - thanks!${tag}`).waitFor();
     log("requester replies; no internal notes or staff controls visible");
 
     step = "requester raises a ticket";
     await page.getByRole("link", { name: "New ticket" }).first().click();
-    await page.getByLabel("Subject").fill(`Menu screen is flickering ${stamp}`);
+    await page.getByLabel("Subject").fill(`Menu screen is flickering${tag}`);
     await page
       .getByLabel("What's happening?")
       .fill("The TV menu board by the counter flickers every few seconds.");
     await shot(page, "new-ticket");
     await page.getByRole("button", { name: "Submit ticket" }).click();
-    await page.getByRole("heading", { name: `Menu screen is flickering ${stamp}` }).waitFor();
+    await page.getByRole("heading", { name: `Menu screen is flickering${tag}` }).waitFor();
     await page.getByText("New", { exact: true }).first().waitFor();
     await signOut(page);
     log("requester raises a ticket and lands on it");
@@ -179,13 +176,13 @@ async function run() {
     step = "admin settings";
     await page.getByRole("link", { name: "SLA settings" }).click();
     await page.getByRole("heading", { name: "Targets by priority" }).waitFor();
-    await page.getByLabel("Holiday name").fill(`Team offsite ${stamp}`);
+    await page.getByLabel("Holiday name").fill(`Team offsite${tag}`);
     await page.getByLabel("Holiday date").fill("2027-03-15");
     await page.getByRole("button", { name: "Add", exact: true }).click();
-    await page.getByText(`Team offsite ${stamp}`).waitFor();
+    await page.getByText(`Team offsite${tag}`).waitFor();
     await shot(page, "settings");
-    await page.getByRole("button", { name: `Remove Team offsite ${stamp}` }).click();
-    await page.getByText(`Team offsite ${stamp}`).waitFor({ state: "detached" });
+    await page.getByRole("button", { name: `Remove Team offsite${tag}` }).click();
+    await page.getByText(`Team offsite${tag}`).waitFor({ state: "detached" });
     log("admin adds and removes a holiday");
 
     step = "team";
