@@ -1,0 +1,27 @@
+stateDiagram-v2
+    direction LR
+    [*] --> NEW: ticket raised<br/>(SLA snapshot, deadlines)
+
+    state "Clock running" as running {
+        NEW --> OPEN: assigned or<br/>first public reply
+    }
+    state "Clock paused" as paused {
+        PENDING
+        RESOLVED
+    }
+
+    NEW --> PENDING: agent waits on customer
+    NEW --> RESOLVED: agent resolves
+    OPEN --> PENDING: agent waits on customer
+    OPEN --> RESOLVED: agent resolves
+    PENDING --> OPEN: requester replies<br/>or agent reopens
+    PENDING --> RESOLVED: agent resolves
+    RESOLVED --> OPEN: requester replies<br/>(reopened_count + 1)
+    RESOLVED --> CLOSED: agent closes or<br/>auto-close after N days
+    CLOSED --> [*]
+
+    note right of paused
+        Leaving a paused state adds the
+        working time paused to the
+        resolution due date.
+    end note

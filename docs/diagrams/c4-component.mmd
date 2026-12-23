@@ -1,0 +1,46 @@
+flowchart TB
+    WEB["Web app"]
+    DB[("PostgreSQL")]
+
+    subgraph api ["API container (Spring Boot)"]
+        direction TB
+        SEC["<b>Security filter chain</b><br/>OAuth2 resource server,<br/>HS256 JWT, CORS"]
+        CTRL["<b>REST controllers</b><br/>auth, users, tickets,<br/>settings, dashboard"]
+        CU["<b>CurrentUser</b><br/>re-reads user each request"]
+        TS["<b>TicketService</b><br/>visibility rules, audit trail,<br/>transactions"]
+        WF["<b>TicketWorkflow</b><br/>pure state machine,<br/>pause / resume"]
+        SLA["<b>SlaEngine + SlaCalendar</b><br/>business-hours arithmetic,<br/>due and warn instants"]
+        CAL["<b>CalendarService</b><br/>builds calendar from<br/>hours, holidays, zone"]
+        MAP["<b>TicketMapper</b><br/>SLA state and<br/>remaining minutes"]
+        SET["<b>SettingsService</b><br/>admin configuration"]
+        DASH["<b>DashboardService</b><br/>counts, compliance,<br/>workload"]
+        JOB["<b>AutoCloseJob</b><br/>@Scheduled"]
+        REPO["<b>Spring Data JPA repositories</b><br/>+ Specifications"]
+        ERR["<b>GlobalExceptionHandler</b><br/>RFC 9457 problem details"]
+    end
+
+    WEB --> SEC --> CTRL
+    CTRL --> CU
+    CTRL --> TS
+    CTRL --> SET
+    CTRL --> DASH
+    CTRL -.-> ERR
+    TS --> WF --> SLA
+    TS --> CAL
+    TS --> MAP --> SLA
+    DASH --> TS
+    JOB --> TS
+    SET --> CAL
+    TS --> REPO
+    SET --> REPO
+    DASH --> REPO
+    CAL --> REPO
+    REPO --> DB
+
+    classDef comp fill:#fff7e6,stroke:#fca311,color:#14213d;
+    classDef pure fill:#ecfdf5,stroke:#059669,color:#14213d;
+    classDef ext fill:#f4f6fb,stroke:#3c4a6e,color:#14213d;
+    class SEC,CTRL,CU,TS,CAL,MAP,SET,DASH,JOB,REPO,ERR comp;
+    class WF,SLA pure;
+    class WEB,DB ext;
+    style api fill:#ffffff,stroke:#7d8bab,stroke-dasharray: 5 5

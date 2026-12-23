@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor Ag as Agent
+    actor Rq as Requester
+    participant API as TicketController / TicketService
+    participant WF as TicketWorkflow
+    participant CAL as SlaCalendar
+    participant DB as PostgreSQL
+
+    Note over Ag,DB: HIGH ticket created Mon 10:00, resolution due Mon 18:00 (8 business hours)
+    Ag->>API: POST /tickets/1002/comments {body, status: PENDING} at Mon 12:00
+    API->>DB: load ticket (requester, assignee) with version
+    API->>WF: recordStaffReply (first response achieved)
+    API->>WF: transition(OPEN to PENDING)
+    WF->>WF: sla_paused_since = Mon 12:00
+    API->>DB: INSERT comment + events, UPDATE ticket (version check)
+    API-->>Ag: 201 detail: resolution PAUSED, 360 min left
+
+    Note over Rq,DB: Overnight the clock is stopped and the office is closed
+    Rq->>API: POST /tickets/1002/comments {body} at Tue 10:00
+    API->>WF: requesterReplied
+    WF->>CAL: between(Mon 12:00, Tue 10:00)
+    CAL-->>WF: 7 business hours (6h Mon + 1h Tue)
+    WF->>WF: paused += 7h, paused_since = null, status = OPEN
+    WF->>CAL: add(created, 8h target + 7h paused)
+    CAL-->>WF: Tue 16:00 (warn at Tue 14:00)
+    API->>DB: INSERT comment + events, UPDATE ticket
+    API-->>Rq: 201 detail: resolution ON_TRACK, due Tue 16:00

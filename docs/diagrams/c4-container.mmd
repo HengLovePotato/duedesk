@@ -1,0 +1,21 @@
+flowchart TB
+    USER["<b>Helpdesk user</b><br/>[Person]<br/>Requester, agent or admin"]
+
+    subgraph duedesk ["Duedesk [Software system]"]
+        direction TB
+        WEB["<b>Web app</b><br/>[Container: React 19, TypeScript, Vite]<br/>Queue, conversations, dashboard<br/>and settings, served by nginx"]
+        API["<b>API</b><br/>[Container: Java 21, Spring Boot 4]<br/>REST /api/v1, JWT auth, ticket workflow,<br/>SLA engine, auto-close job"]
+        DB[("<b>Database</b><br/>[Container: PostgreSQL 16]<br/>Users, tickets, comments,<br/>events, SLA policies, calendar")]
+    end
+
+    USER -- "Uses<br/>[HTTPS]" --> WEB
+    WEB -- "JSON over /api<br/>[HTTPS, bearer JWT]" --> API
+    API -- "Reads and writes<br/>[JDBC, Flyway migrations]" --> DB
+
+    classDef person fill:#14213d,stroke:#14213d,color:#ffffff;
+    classDef container fill:#fff7e6,stroke:#fca311,color:#14213d,stroke-width:2px;
+    classDef store fill:#f4f6fb,stroke:#3c4a6e,color:#14213d;
+    class USER person;
+    class WEB,API container;
+    class DB store;
+    style duedesk fill:#ffffff,stroke:#7d8bab,stroke-dasharray: 5 5

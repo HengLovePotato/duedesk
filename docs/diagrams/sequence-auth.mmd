@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant W as Web app
+    participant S as Security filter chain
+    participant A as AuthController / AuthService
+    participant DB as PostgreSQL
+
+    U->>W: Email + password
+    W->>A: POST /api/v1/auth/login
+    Note over W,A: /auth/login and /auth/register are public, everything else needs a token
+    A->>DB: SELECT user WHERE lower(email) = ?
+    A->>A: BCrypt.matches (dummy hash if unknown email)
+    alt wrong password, unknown email or inactive
+        A-->>W: 401 problem+json "Email or password is incorrect."
+    else valid
+        A->>A: Sign HS256 JWT (sub = user id, role, exp = now + 8h)
+        A-->>W: 200 { token, expiresAt, user }
+        W->>W: Keep token in localStorage
+    end
+
+    U->>W: Open the queue
+    W->>S: GET /api/v1/tickets (Authorization: Bearer ...)
+    S->>S: Verify signature, issuer, expiry
+    alt invalid or expired
+        S-->>W: 401 problem+json
+        W->>W: Clear token, go to /login
+    else valid
+        S->>A: Request reaches controller
+        A->>DB: CurrentUser: SELECT user by id (must be active)
+        A-->>W: 200 page of tickets (role-filtered)
+    end

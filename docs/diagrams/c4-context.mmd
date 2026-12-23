@@ -1,0 +1,15 @@
+flowchart TB
+    REQ["<b>Requester</b><br/>[Person]<br/>Raises tickets and replies,<br/>sees only their own tickets"]
+    AGT["<b>Agent</b><br/>[Person]<br/>Works the queue against<br/>response and resolution targets"]
+    ADM["<b>Admin</b><br/>[Person]<br/>Sets SLA targets, opening<br/>hours, holidays and roles"]
+
+    DD["<b>Duedesk</b><br/>[Software system]<br/>Helpdesk ticketing with SLA<br/>clocks that run in business hours"]
+
+    REQ -- "Raises and follows tickets<br/>[HTTPS]" --> DD
+    AGT -- "Replies, assigns, resolves<br/>[HTTPS]" --> DD
+    ADM -- "Configures the helpdesk<br/>[HTTPS]" --> DD
+
+    classDef person fill:#14213d,stroke:#14213d,color:#ffffff;
+    classDef system fill:#fca311,stroke:#c77d00,color:#14213d;
+    class REQ,AGT,ADM person;
+    class DD system;

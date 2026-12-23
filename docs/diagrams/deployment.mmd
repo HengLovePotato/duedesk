@@ -1,0 +1,25 @@
+flowchart LR
+    BROWSER["<b>Browser</b><br/>desktop or phone"]
+
+    subgraph host ["Docker host · docker compose"]
+        subgraph webc ["web · nginx:1.29-alpine · port 80"]
+            PROXY["<b>nginx</b><br/>serves the React build<br/>proxies /api/* to api:8080"]
+        end
+        subgraph apic ["api · eclipse-temurin:21-jre · port 8080"]
+            JAR["<b>duedesk-api.jar</b><br/>Flyway migrates on start<br/>healthcheck /actuator/health"]
+        end
+        subgraph dbc ["db · postgres:16-alpine · port 5432"]
+            PG[("<b>duedesk</b> database<br/>volume db-data")]
+        end
+    end
+
+    BROWSER -- "HTTP :8081<br/>pages and /api" --> PROXY
+    PROXY -- "HTTP<br/>JSON + JWT" --> JAR
+    JAR -- "JDBC" --> PG
+
+    classDef box fill:#fff7e6,stroke:#fca311,color:#14213d;
+    classDef store fill:#f4f6fb,stroke:#3c4a6e,color:#14213d;
+    classDef ext fill:#14213d,stroke:#14213d,color:#ffffff;
+    class PROXY,JAR box;
+    class PG store;
+    class BROWSER ext;

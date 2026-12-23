@@ -1,0 +1,83 @@
+erDiagram
+    USERS ||--o{ TICKETS : "requests"
+    USERS |o--o{ TICKETS : "is assigned"
+    USERS ||--o{ TICKET_COMMENTS : "writes"
+    USERS |o--o{ TICKET_EVENTS : "acts in"
+    TICKETS ||--o{ TICKET_COMMENTS : "has"
+    TICKETS ||--o{ TICKET_EVENTS : "records"
+    SLA_POLICIES ||..o{ TICKETS : "snapshotted onto"
+
+    USERS {
+        bigint id PK
+        varchar email UK "unique on lower(email)"
+        varchar name
+        varchar password_hash "BCrypt"
+        varchar role "ADMIN | AGENT | REQUESTER"
+        boolean active
+        timestamptz created_at
+    }
+    TICKETS {
+        bigint id PK "starts at 1001"
+        varchar subject
+        text description
+        varchar status "NEW | OPEN | PENDING | RESOLVED | CLOSED"
+        varchar priority "URGENT | HIGH | NORMAL | LOW"
+        bigint requester_id FK
+        bigint assignee_id FK "nullable"
+        timestamptz created_at
+        timestamptz first_responded_at
+        timestamptz resolved_at
+        timestamptz closed_at
+        int reopened_count
+        int sla_first_response_minutes "snapshot"
+        int sla_resolution_minutes "snapshot"
+        boolean sla_business_hours "snapshot"
+        timestamptz first_response_warn_at
+        timestamptz first_response_due_at
+        timestamptz resolution_warn_at
+        timestamptz resolution_due_at
+        timestamptz sla_paused_since "null while clock runs"
+        bigint sla_paused_seconds
+        bigint version "optimistic lock"
+    }
+    TICKET_COMMENTS {
+        bigint id PK
+        bigint ticket_id FK
+        bigint author_id FK
+        text body
+        boolean internal
+        timestamptz created_at
+    }
+    TICKET_EVENTS {
+        bigint id PK
+        bigint ticket_id FK
+        bigint actor_id FK "null = system"
+        varchar type
+        varchar from_value
+        varchar to_value
+        timestamptz created_at
+    }
+    SLA_POLICIES {
+        varchar priority PK
+        int first_response_minutes
+        int resolution_minutes
+        boolean business_hours_only
+    }
+    BUSINESS_HOURS {
+        smallint weekday PK "1 = Monday"
+        boolean is_open
+        time open_time
+        time close_time
+    }
+    HOLIDAYS {
+        bigint id PK
+        date day UK
+        varchar name
+    }
+    WORKSPACE_SETTINGS {
+        smallint id PK "always 1"
+        varchar name
+        varchar time_zone "IANA zone"
+        int at_risk_percent
+        int auto_close_days
+    }

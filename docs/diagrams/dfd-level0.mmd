@@ -1,0 +1,15 @@
+%%{init: {"flowchart": {"nodeSpacing": 60, "rankSpacing": 80}}}%%
+flowchart LR
+    REQ["<b>Requester</b><br/>outlet manager<br/>or customer"]
+    SYS(("<b>0</b><br/>Duedesk<br/>helpdesk"))
+    AGT["<b>Agent</b>"]
+    ADM["<b>Admin</b>"]
+
+    REQ <-- "<b>in:</b> new tickets, replies<br/><b>out:</b> own tickets, public<br/>replies, SLA status" --> SYS
+    SYS <-- "<b>in:</b> replies, notes, status,<br/>assignment, priority<br/><b>out:</b> queue, SLA timers,<br/>dashboard, audit trail" --> AGT
+    SYS <-- "<b>in:</b> SLA targets, hours,<br/>holidays, people<br/><b>out:</b> settings, team,<br/>compliance" --> ADM
+
+    classDef ext fill:#eef2ff,stroke:#3c4a6e,color:#14213d;
+    classDef proc fill:#fff7e6,stroke:#fca311,color:#14213d,stroke-width:2px;
+    class REQ,AGT,ADM ext;
+    class SYS proc;
