@@ -22,7 +22,7 @@ CREATE TABLE tickets (
     resolution_due_at           TIMESTAMPTZ  NOT NULL,
     resolution_warn_at          TIMESTAMPTZ  NOT NULL,
     sla_paused_since            TIMESTAMPTZ,
-    sla_paused_minutes          BIGINT       NOT NULL DEFAULT 0,
+    sla_paused_seconds          BIGINT       NOT NULL DEFAULT 0,
     version                     BIGINT       NOT NULL DEFAULT 0,
     CONSTRAINT tickets_status_check CHECK (status IN ('NEW', 'OPEN', 'PENDING', 'RESOLVED', 'CLOSED')),
     CONSTRAINT tickets_priority_check CHECK (priority IN ('URGENT', 'HIGH', 'NORMAL', 'LOW')),
@@ -32,7 +32,7 @@ CREATE TABLE tickets (
     CONSTRAINT tickets_clock_matches_status CHECK ((status IN ('NEW', 'OPEN')) = (sla_paused_since IS NULL)),
     CONSTRAINT tickets_resolved_at_matches_status CHECK ((status IN ('RESOLVED', 'CLOSED')) = (resolved_at IS NOT NULL)),
     CONSTRAINT tickets_closed_at_matches_status CHECK ((status = 'CLOSED') = (closed_at IS NOT NULL)),
-    CONSTRAINT tickets_paused_minutes_non_negative CHECK (sla_paused_minutes >= 0),
+    CONSTRAINT tickets_paused_seconds_non_negative CHECK (sla_paused_seconds >= 0),
     CONSTRAINT tickets_reopened_non_negative CHECK (reopened_count >= 0),
     CONSTRAINT tickets_warn_before_due CHECK (
         first_response_warn_at <= first_response_due_at AND resolution_warn_at <= resolution_due_at
