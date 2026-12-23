@@ -1,0 +1,44 @@
+# One-command local stack: PostgreSQL, the Spring Boot API and the React app behind nginx.
+#   docker compose up --build      ->  http://localhost:8081
+name: duedesk
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: duedesk
+      POSTGRES_USER: duedesk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-duedesk}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U duedesk -d duedesk"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/duedesk
+      DATABASE_USERNAME: duedesk
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-duedesk}
+      JWT_SECRET: ${JWT_SECRET:-local-docker-secret-change-me-0123456789abcdef}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      CORS_ALLOWED_ORIGINS: http://localhost:${WEB_PORT:-8081}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8080}:8080"
+
+  web:
+    build: ./frontend
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8081}:80"
+
+volumes:
+  db-data:
