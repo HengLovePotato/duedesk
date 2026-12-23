@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+target/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Test & tooling output
+playwright-report/
+test-results/
+.vite/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
