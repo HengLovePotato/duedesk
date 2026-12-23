@@ -62,11 +62,14 @@ public final class SettingsDtos {
   public record UpdateWorkspaceRequest(
       @NotBlank @Size(max = 100) String name,
       @NotBlank @Size(max = 64) String timeZone,
-      @Min(5) @Max(90) int atRiskPercent,
-      @Min(1) @Max(90) int autoCloseDays) {}
+      @NotNull @Min(5) @Max(90) Integer atRiskPercent,
+      @NotNull @Min(1) @Max(90) Integer autoCloseDays) {}
 
   public record BusinessDayInput(
-      @Min(1) @Max(7) int weekday, boolean open, LocalTime openTime, LocalTime closeTime) {}
+      @NotNull @Min(1) @Max(7) Integer weekday,
+      @NotNull Boolean open,
+      LocalTime openTime,
+      LocalTime closeTime) {}
 
   public record UpdateBusinessHoursRequest(
       @NotNull @Size(min = 7, max = 7) List<@Valid BusinessDayInput> days) {}
@@ -75,7 +78,7 @@ public final class SettingsDtos {
       @NotNull LocalDate day, @NotBlank @Size(max = 100) String name) {}
 
   public record UpdateSlaPolicyRequest(
-      @Min(1) @Max(525_600) int firstResponseMinutes,
-      @Min(1) @Max(525_600) int resolutionMinutes,
-      boolean businessHoursOnly) {}
+      @NotNull @Min(1) @Max(525_600) Integer firstResponseMinutes,
+      @NotNull @Min(1) @Max(525_600) Integer resolutionMinutes,
+      @NotNull Boolean businessHoursOnly) {}
 }

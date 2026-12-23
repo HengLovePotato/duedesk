@@ -117,7 +117,7 @@ public class SettingsService {
         days.findAll().stream()
             .collect(Collectors.toMap(BusinessDay::getWeekday, Function.identity()));
     for (BusinessDayInput d : req.days()) {
-      BusinessDay day = existing.get((short) d.weekday());
+      BusinessDay day = existing.get(d.weekday().shortValue());
       if (d.open()) {
         day.openBetween(d.openTime(), d.closeTime());
       } else {

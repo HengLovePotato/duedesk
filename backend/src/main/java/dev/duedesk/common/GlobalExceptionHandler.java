@@ -108,6 +108,20 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
   }
 
   @Override
+  protected ResponseEntity<Object> handleHttpMessageNotReadable(
+      org.springframework.http.converter.HttpMessageNotReadableException ex,
+      HttpHeaders headers,
+      HttpStatusCode status,
+      WebRequest request) {
+    return ResponseEntity.badRequest()
+        .body(
+            problem(
+                HttpStatus.BAD_REQUEST,
+                "bad_request",
+                "The request body is not valid JSON or has a field of the wrong type."));
+  }
+
+  @Override
   protected ResponseEntity<Object> handleExceptionInternal(
       Exception ex,
       Object body,

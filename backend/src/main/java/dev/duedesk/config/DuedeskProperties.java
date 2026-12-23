@@ -24,5 +24,5 @@ public record DuedeskProperties(Jwt jwt, Cors cors, Seed seed, AutoClose autoClo
 
   public record Seed(boolean enabled) {}
 
-  public record AutoClose(Duration interval) {}
+  public record AutoClose(boolean enabled, Duration interval) {}
 }
