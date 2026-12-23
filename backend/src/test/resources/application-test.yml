@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: ${TEST_DATABASE_URL:jdbc:postgresql://localhost:5432/duedesk_test}
+    username: ${DATABASE_USERNAME:duedesk}
+    password: ${DATABASE_PASSWORD:duedesk}
+  flyway:
+    clean-disabled: true
+
+duedesk:
+  jwt:
+    secret: test-secret-that-is-definitely-at-least-32-bytes-long
+    # Tests move the clock forward by days; keep tokens valid unless a test says otherwise.
+    ttl: P30D
+  seed:
+    enabled: false
+  auto-close:
+    enabled: false
+
+logging:
+  level:
+    root: WARN
+    dev.duedesk: INFO
