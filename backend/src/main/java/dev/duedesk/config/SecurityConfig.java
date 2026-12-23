@@ -54,6 +54,7 @@ public class SecurityConfig {
                         "/api/docs/**",
                         "/api/openapi.json",
                         "/api/openapi.json/**",
+                        "/api/openapi.json.yaml",
                         "/swagger-ui/**",
                         "/error")
                     .permitAll()
