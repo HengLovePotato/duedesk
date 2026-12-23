@@ -26,20 +26,18 @@ describe("api", () => {
   it("turns problem details into ApiError with field errors", async () => {
     vi.stubGlobal(
       "fetch",
-      vi
-        .fn()
-        .mockResolvedValue(
-          jsonResponse(
-            {
-              code: "validation_failed",
-              detail: "Some fields need attention.",
-              errors: { subject: "must not be blank" },
-            },
-            400,
-          ),
+      vi.fn().mockResolvedValue(
+        jsonResponse(
+          {
+            code: "validation_failed",
+            detail: "Some fields need attention.",
+            errors: { subject: "must not be blank" },
+          },
+          400,
         ),
+      ),
     );
-    const err = await api("/x").catch((e) => e);
+    const err = (await api("/x").catch((e: unknown) => e)) as ApiError;
     expect(err).toBeInstanceOf(ApiError);
     expect(err.status).toBe(400);
     expect(err.code).toBe("validation_failed");

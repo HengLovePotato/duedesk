@@ -125,7 +125,9 @@ async function run() {
     await page.getByLabel("Assignee").selectOption({ label: "Aisha Karim" });
     await page.getByLabel("Ticket details").getByText("assigned it to Aisha Karim").waitFor();
     step = "reply and wait on customer";
-    await page.getByLabel("Reply", { exact: true }).fill(`Hi Mei, what's Hana's email address? (${stamp})`);
+    await page
+      .getByLabel("Reply", { exact: true })
+      .fill(`Hi Mei, what's Hana's email address? (${stamp})`);
     await page.getByLabel("and set status").selectOption("PENDING");
     await page.getByRole("button", { name: "Send reply" }).click();
     await page.getByText("Waiting on customer").first().waitFor();
@@ -152,7 +154,9 @@ async function run() {
       .click();
     if (await page.getByText(/Router firmware/).count())
       throw new Error("requester can see an internal note");
-    await page.getByLabel("Reply", { exact: true }).fill(`It's hana@lantern.test - thanks! (${stamp})`);
+    await page
+      .getByLabel("Reply", { exact: true })
+      .fill(`It's hana@lantern.test - thanks! (${stamp})`);
     await page.getByRole("button", { name: "Send reply" }).click();
     await page.getByText(`It's hana@lantern.test - thanks! (${stamp})`).waitFor();
     log("requester replies; no internal notes or staff controls visible");
@@ -222,7 +226,9 @@ try {
 }
 
 // The deliberate request for a missing ticket logs a 404 in the console; nothing else is allowed.
-const real = problems.filter((p) => !(p.includes('during "not found"') && p.includes("404 (Not Found)")));
+const real = problems.filter(
+  (p) => !(p.includes('during "not found"') && p.includes("404 (Not Found)")),
+);
 if (real.length) {
   console.error("\nSmoke test failed:");
   for (const p of real) console.error(`  ✗ ${p}`);
