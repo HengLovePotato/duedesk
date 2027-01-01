@@ -45,7 +45,7 @@ jobs:
       # against PostgreSQL after Flyway applies every migration and Hibernate validates the schema.
       - name: Build and test
         run: ./mvnw -B verify
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: api-test-reports
