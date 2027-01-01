@@ -6,7 +6,7 @@
 
 **A helpdesk for small teams, with SLA clocks that respect your opening hours.**
 
-[![CI](https://github.com/YOUR-USERNAME/duedesk/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-USERNAME/duedesk/actions/workflows/ci.yml)
+[![CI](https://github.com/HengLovePotato/duedesk/actions/workflows/ci.yml/badge.svg)](https://github.com/HengLovePotato/duedesk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-fca311.svg)](LICENSE)
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2-6DB33F?logo=springboot&logoColor=white)
@@ -105,7 +105,7 @@ diagrams, the SLA model, sequence diagrams, data-flow diagrams, deployment and k
 ### With Docker (one command)
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/duedesk.git
+git clone https://github.com/HengLovePotato/duedesk.git
 cd duedesk
 docker compose up --build
 ```

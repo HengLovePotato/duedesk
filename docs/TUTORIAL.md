@@ -8,7 +8,7 @@ resume. You need Docker, or Java 21 + Node 22 + PostgreSQL 16 (see the
 ## 1. Start the demo
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/duedesk.git
+git clone https://github.com/HengLovePotato/duedesk.git
 cd duedesk
 docker compose up --build
 ```

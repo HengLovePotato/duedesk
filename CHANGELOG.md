@@ -30,5 +30,5 @@ All notable changes to this project are documented here. The format is based on
 - Docker Compose stack, GitHub Actions CI (API, web, end-to-end and Docker jobs) and Dependabot.
 - Documentation: architecture (C4), database, API, tutorial, how-to guides, ADRs and diagrams.
 
-[Unreleased]: https://github.com/YOUR-USERNAME/duedesk/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/YOUR-USERNAME/duedesk/releases/tag/v0.1.0
+[Unreleased]: https://github.com/HengLovePotato/duedesk/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/HengLovePotato/duedesk/releases/tag/v0.1.0

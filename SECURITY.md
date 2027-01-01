@@ -9,7 +9,7 @@
 ## Reporting a vulnerability
 
 Please **do not open a public issue**. Report it privately through GitHub's
-[security advisories](https://github.com/YOUR-USERNAME/duedesk/security/advisories/new) for this
+[security advisories](https://github.com/HengLovePotato/duedesk/security/advisories/new) for this
 repository. Include what you found, how to reproduce it, and the impact you expect. You will get a
 reply within a few days, and we will agree on a disclosure date once a fix is ready.
 
